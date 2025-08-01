@@ -1,0 +1,9 @@
+# ---- base image ----
+FROM n8nio/n8n:latest         
+
+# ---- install Mercury Parser globally ----
+USER root                     
+RUN npm install -g @postlight/mercury-parser
+
+# ---- switch back to the normal 'node' user n8n expects ----
+USER node
